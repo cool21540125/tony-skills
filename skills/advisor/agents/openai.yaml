@@ -1,0 +1,6 @@
+interface:
+  display_name: "Advisor"
+  short_description: "逐條列出問題, 寫明原文、建議改成什麼與理由, 只建議不動手"
+  default_prompt: "用 $advisor 審查這份文件, 逐條列出原文與修改建議."
+policy:
+  allow_implicit_invocation: false
