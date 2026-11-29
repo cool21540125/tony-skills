@@ -1,0 +1,6 @@
+interface:
+  display_name: "Speak Chinese"
+  short_description: "回覆太長太繞或看不懂時, 只挑重點用白話把同一件事重講一次"
+  default_prompt: "用 $speak-chinese 把剛剛那段用人話再講一次."
+policy:
+  allow_implicit_invocation: false
