@@ -1,0 +1,4 @@
+interface:
+  display_name: "Principle: Cost Effective"
+  short_description: "成本效益原則: 任何決策幫助系統加分, 通常伴隨著成本增加, 需要在此進行 trade-off"
+  default_prompt: "依 $principle-cost-effective 評估利弊"
