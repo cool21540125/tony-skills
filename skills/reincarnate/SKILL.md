@@ -1,26 +1,42 @@
 ---
 name: reincarnate
-description: "Produce a self-contained continuation prompt for a new session after a long or disrupted discussion, preserving decisions, environment changes, and outstanding work."
+description: "Write a short continuation prompt for a new session after a long or disrupted discussion. Use when the user asks to hand off, reincarnate, or continue in a new session."
+disable-model-invocation: true
 ---
 
 # Reincarnate
 
-Use this skill when the current session should be replaced after a lengthy or troubled discussion, especially when context is unwieldy or the environment, memory, or session state has changed. Its only deliverable is a prompt the user can paste into a new session. Do not make changes, run new investigations, or continue the original task unless the user separately requests that work.
+The only deliverable is a prompt the user pastes into a new session. Do not change files, run investigations, or continue the work.
 
-## Build the continuation prompt
+## Lead with the user's request
 
-Review the current conversation and only the already available evidence needed to make the handoff accurate. Write the result as a direct instruction to the next model, in the user's preferred language and style.
+- The first sentence states the goal in the user's own words, taken from the `/reincarnate` arguments or the latest request.
+- If the request is one or two sentences, the prompt stays that size. Do not add session history the user did not ask for.
 
-Make the prompt self-contained and concise. Include, when applicable:
+## Include only what the next session needs
 
-1. The user's goal and scope, including explicit constraints and permissions.
-2. Confirmed decisions, facts, and relevant file paths or commands already checked. Mark assumptions and unverified claims clearly.
-3. Environment changes since the discussion began, such as refreshed variables, memory updates, changed files, or a required new session.
-4. Work completed, work deliberately not performed, and the exact outstanding task or question.
-5. The recommended first action for the next model, plus any verification that must happen before it acts.
+Include an item only if the new session would act wrongly, or repeat work, without it:
 
-Preserve critical error messages or command output only when they are needed to diagnose or continue the task. Never include secrets, credentials, tokens, private personal data, or large raw logs. Do not invent missing facts.
+- Hard constraints and permissions, such as read-only or "no apply".
+- Facts already verified, with the command or source that proves them, when re-checking would waste effort.
+- Unverified claims, labelled as unverified, when the new session might take them as fact.
+- Changes that alter behaviour: changed files, new deployment state, refreshed variables (by name only, never values).
+- The exact next action.
+
+Leave out: chronological narrative, tools already tried, reasons the user has accepted, raw logs, secrets, and personal data. Quote an error message only when the new session must match it to diagnose.
+
+## Keep it short
+
+- Target 150 words or fewer, unless the task cannot be restated in that space.
+- Use headings only when there are several distinct parts. Omit any part with nothing to say.
+- Before delivering, delete each line the new session could do without. Do not invent missing facts.
+
+## Write for the next model
+
+- Write in the user's language, as direct instructions.
+- Name paths and commands exactly.
+- Say what to do. Do not list things to avoid.
 
 ## Deliver
 
-Start with a brief statement that the prompt is ready. Then put the complete copy-ready prompt in one fenced code block. Do not add an additional summary outside that block, so the user can copy it without reconstruction.
+Output only the prompt, inside one fenced code block. Add nothing before or after it.
